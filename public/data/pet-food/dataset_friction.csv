@@ -1,4 +1,9 @@
 stage,mentions,mention_share,sentiment_balance,neg_rate,impact_rating_v2,friction_score,action_status,icon_key,sub_label,is_critical
-In-Use Performance,4820,0.3713,0.3699,0.2512,-2.84,0.2646,Priority Improve,Zap,"Includes: Absorption, Leakage",false
-Fit & First Use,2124,0.1636,0.5184,0.1728,-2.48,0.0701,Monitor,Smile,"Includes: Fit, Sizing",false
-Delivery & Packaging,372,0.0287,-0.3280,0.6263,-3.30,0.0592,Fix Now,Truck,"Includes: Packaging, Delivery",true
+In-Use Performance,480,0.48,0.729167,0.09375,-1.66875,0.0750938,Monitor,Zap,"Includes: Taste, Digestion, Energy, Weight",False
+Fit & First Use,100,0.1,0.55,0.15,-1.2,0.018,Monitor,Smile,"Includes: Ingredients, Nutrition",False
+Purchase & Value,130,0.13,0.615385,0.153846,-0.8,0.016,Monitor,ShoppingBag,"Includes: Price, Value-for-money",False
+Delivery & Packaging,50,0.05,-0.1,0.4,-0.6,0.012,Fix Now,Truck,"Includes: Delivery issues, Packaging damage",True
+Comfort & Skin,100,0.1,0.7,0.1,-1.5,0.015,Monitor,Shield,"Includes: Coat, Skin tolerance",False
+Usability / Change,60,0.06,0.416667,0.25,-0.5,0.0075,Monitor,Wrench,"Includes: Kibble size, Feeding convenience",False
+Brand & Aesthetics,80,0.08,0.8125,0.0625,-1.5,0.0075,Monitor,Heart,"Includes: Trust, Loyalty",False
+Sustainability,0,0,0,0,0,0,Low Sample,Leaf,"Includes: Eco / sustainability",False

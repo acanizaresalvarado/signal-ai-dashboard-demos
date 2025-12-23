@@ -38,7 +38,7 @@ export default function DemoPage() {
         return (
             <div className="p-8">
                 <div className="mb-4">
-                    <Link className="text-indigo-600 font-bold" to="/">← Volver</Link>
+                    <Link className="text-indigo-600 font-bold" to="/">← Back</Link>
                 </div>
                 <h2 className="text-xl font-bold text-slate-900">Error cargando CSV</h2>
                 <p className="text-red-600 mt-2">{state.error}</p>
@@ -61,7 +61,7 @@ export default function DemoPage() {
     return (
         <div>
             <div className="p-4 bg-white border-b border-slate-200">
-                <Link className="text-indigo-600 font-bold" to="/">← Volver</Link>
+                <Link className="text-indigo-600 font-bold" to="/">← Back</Link>
                 <span className="ml-3 text-slate-500">Demo:</span>{" "}
                 <span className="font-bold text-slate-800">/{demoSlug}</span>
             </div>

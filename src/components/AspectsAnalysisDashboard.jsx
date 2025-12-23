@@ -890,16 +890,62 @@ const DateFilter = () => {
 
 const TooltipIcon = ({ text }) => {
     const [open, setOpen] = useState(false);
-    const [pos, setPos] = useState({ top: 0, left: 0 });
+    const [style, setStyle] = useState(null);
 
     if (!text) return null;
 
+    const TOOLTIP_W = 260; // px (≈ w-64)
+    const TOOLTIP_H = 90;  // estimación; ajustamos con padding igual
+    const PAD = 10;
+
+    const computePos = (rect) => {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        // Preferencia: arriba y a la izquierda del icono (como antes)
+        let left = rect.right;
+        let top = rect.top;
+        let transform = "translate(-100%, -100%)";
+
+        // 1) Si se sale por la izquierda (no cabe), lo ponemos arriba pero a la derecha
+        //   (anchored left = rect.left)
+        const wouldOverflowLeft = (rect.right - TOOLTIP_W) < PAD;
+        if (wouldOverflowLeft) {
+            left = rect.left;
+            transform = "translate(0%, -100%)";
+        }
+
+        // 2) Si se sale por arriba, lo ponemos abajo (manteniendo la lógica izq/der)
+        const wouldOverflowTop = (rect.top - TOOLTIP_H) < PAD;
+        if (wouldOverflowTop) {
+            // abajo: usamos rect.bottom y transform Y positiva
+            top = rect.bottom;
+            transform = transform.replace("-100%)", "0%)"); // -100% -> 0% en Y
+        }
+
+        // 3) Clamp final dentro del viewport (por si acaso)
+        //    (esto evita que se salga por derecha/abajo en pantallas pequeñas)
+        // Nota: aquí clampamos el punto base; el transform hace el resto.
+        left = Math.min(Math.max(left, PAD), vw - PAD);
+        top = Math.min(Math.max(top, PAD), vh - PAD);
+
+        return { left, top, transform };
+    };
+
     const onEnter = (e) => {
         const rect = e.currentTarget.getBoundingClientRect();
-        // Tooltip arriba del icono, alineado a la derecha
-        const top = rect.top - 10; // ajusta fino
-        const left = rect.right;   // borde derecho del icono
-        setPos({ top, left });
+        const { left, top, transform } = computePos(rect);
+
+        setStyle({
+            position: "fixed",
+            left,
+            top,
+            transform,
+            zIndex: 99999,
+            width: `${TOOLTIP_W}px`,
+            pointerEvents: "none",
+        });
+
         setOpen(true);
     };
 
@@ -913,50 +959,20 @@ const TooltipIcon = ({ text }) => {
         >
             <Info className="w-3 h-3 text-slate-400 cursor-help hover:text-indigo-500" />
 
-            {open &&
+            {open && style &&
                 createPortal(
                     <div
-                        style={{
-                            position: "fixed",
-                            top: pos.top,
-                            left: pos.left,
-                            transform: "translate(-100%, -100%)", // arriba y a la izquierda del punto
-                            zIndex: 99999,
-                            width: "16rem",
-                            pointerEvents: "none",
-                        }}
-                        className="p-2 bg-slate-900 text-white text-[11px] rounded shadow-lg leading-relaxed text-center font-normal"
+                        style={style}
+                        className="p-2 bg-slate-900 text-white text-[11px] rounded shadow-lg leading-relaxed text-left font-normal whitespace-pre-line"
                     >
                         {text}
-                        <div
-                            style={{
-                                position: "absolute",
-                                bottom: "-8px",
-                                right: "8px",
-                                width: 0,
-                                height: 0,
-                                borderLeft: "6px solid transparent",
-                                borderRight: "6px solid transparent",
-                                borderTop: "8px solid #0f172a", // slate-900
-                            }}
-                        />
                     </div>,
                     document.body
                 )}
         </span>
     );
-
-    if (!text) return null;
-    return (
-        <span className="group relative inline-block ml-1 align-middle">
-            <Info className="w-3 h-3 text-slate-400 cursor-help hover:text-indigo-500" />
-            <span className="absolute bottom-full right-0 mb-2 w-64 p-2 bg-slate-900 text-white text-[11px] rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 leading-relaxed text-center font-normal normal-case block">
-                {text}
-                <span className="absolute top-full right-2 border-4 border-transparent border-t-slate-900 block"></span>
-            </span>
-        </span>
-    );
 };
+
 
 const KpiCard = ({
     title,
@@ -1727,9 +1743,16 @@ const DeepDiveView = ({ stage, onBack }) => {
 const EmergingTrendsDeepDive = ({ item, verbatims = [], onBack }) => {
     const vSorted = useMemo(() => {
         const copy = Array.isArray(verbatims) ? [...verbatims] : [];
-        copy.sort((a, b) => String(b?.date || "").localeCompare(String(a?.date || "")));
-        return copy.slice(0, 20);
-    }, [verbatims]);
+
+        // ✅ Solo mostrar verbatims si corresponden al aspecto del deep dive
+        const filtered = copy.filter(
+            (v) => !v?.aspect_label || v.aspect_label === item?.aspect_label
+        );
+
+        filtered.sort((a, b) => String(b?.date || "").localeCompare(String(a?.date || "")));
+        return filtered.slice(0, 20);
+    }, [verbatims, item?.aspect_label]);
+
 
     const deltaNegMentions = toNumber(item?.delta_neg_mentions, 0);
     const deltaNegRate = toNumber(item?.delta_neg_rate, 0);
@@ -1873,7 +1896,7 @@ const EmergingTrendsDeepDive = ({ item, verbatims = [], onBack }) => {
 
                         <section>
                             <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center">
-                                <MessageCircle className="w-4 h-4 mr-2" /> Evidence (Why)
+                                <MessageCircle className="w-4 h-4 mr-2" /> Negative Evidence (Why)
                             </h3>
 
                             <div className="space-y-2 max-h-[320px] overflow-y-auto pr-2">
@@ -1897,7 +1920,9 @@ const EmergingTrendsDeepDive = ({ item, verbatims = [], onBack }) => {
                                         </div>
                                     ))
                                 ) : (
-                                    <p className="text-xs text-slate-400 italic">No verbatims provided for this template.</p>
+                                    <p className="text-xs text-slate-400 italic">
+                                        No aspect-specific verbatims available for "{item?.aspect_label}".
+                                    </p>
                                 )}
                             </div>
                         </section>
@@ -1926,6 +1951,13 @@ export default function AspectsAnalysisDashboard({
     const [frictionDeepDive, setFrictionDeepDive] = useState(null);
     const [trendsDeepDive, setTrendsDeepDive] = useState(null);
     const [trendsTableTab, setTrendsTableTab] = useState("opportunities"); // "opportunities" | "risks"
+
+    // --- Axis tooltip copy (Impact Matrix) ---
+    const TOOLTIP_SENTIMENT_BALANCE =
+        "Measures overall customer sentiment for this aspect.\n\nIt is calculated as:\n(Positive mentions − Negative mentions) ÷ Total mentions";
+
+    const TOOLTIP_SHARE_OF_VOICE =
+        "Indicates how much of the total customer conversation is about this aspect.\n\nIt is calculated as:\nAspect mentions ÷ Total mentions across all aspects";
 
     // Normalize datasets (robusto para CSV con strings)
     const RAW_DATA = useMemo(() => {
@@ -2086,10 +2118,21 @@ export default function AspectsAnalysisDashboard({
     }, [RAW_DATA, totalMentions]);
 
     const ratingAtRisk = useMemo(() => {
-        const risks = RAW_DATA.filter((d) => toNumber(d.mentions, 0) >= 500 && toNumber(d.impact_rating_v2, 0) < -2.5);
+        // 1) si hay menos datos, baja el umbral automáticamente
+        const maxMentions = RAW_DATA.reduce((m, r) => Math.max(m, Number(r.mentions || 0)), 0);
+        const minMentionsThreshold = Math.max(50, Math.floor(maxMentions * 0.4)); // ejemplo: 40% del máximo, mínimo 50
+
+        // 2) criterio de “severidad”: impacto fuerte
+        const severeImpactThreshold = -1.5; // antes era -2.5 (demasiado estricto para pet-food demo)
+
+        const risks = RAW_DATA.filter(
+            (d) => Number(d.mentions || 0) >= minMentionsThreshold && Number(d.impact_rating_v2 || 0) <= severeImpactThreshold
+        );
+
         if (risks.length === 0) return null;
-        return Math.min(...risks.map((d) => toNumber(d.impact_rating_v2, 0)));
+        return Math.min(...risks.map((d) => Number(d.impact_rating_v2 || 0)));
     }, [RAW_DATA]);
+
 
     const strategicDrivers = useMemo(() => {
         return [...RAW_DATA]
@@ -2236,7 +2279,7 @@ export default function AspectsAnalysisDashboard({
                 <div className="bg-slate-200 p-1 rounded-lg flex space-x-1 mt-4 md:mt-0 overflow-x-auto">
                     <button
                         onClick={() => handleTabChange("summary")}
-                        className={`px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center whitespace-nowrap ${activeTab === "summary" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-600 hover:text-slate-900"
+                        className={`cursor-pointer select-none px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center whitespace-nowrap ${activeTab === "summary" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-600 hover:text-slate-900"
                             }`}
                     >
                         <LayoutDashboard className="w-4 h-4 mr-2" /> Executive Summary
@@ -2244,7 +2287,7 @@ export default function AspectsAnalysisDashboard({
 
                     <button
                         onClick={() => handleTabChange("impact")}
-                        className={`px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center whitespace-nowrap ${activeTab === "impact" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-600 hover:text-slate-900"
+                        className={`cursor-pointer select-none px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center whitespace-nowrap ${activeTab === "impact" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-600 hover:text-slate-900"
                             }`}
                     >
                         <LineChart className="w-4 h-4 mr-2" /> Impact on Product
@@ -2252,7 +2295,7 @@ export default function AspectsAnalysisDashboard({
 
                     <button
                         onClick={() => handleTabChange("competitive")}
-                        className={`px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center whitespace-nowrap ${activeTab === "competitive" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-600 hover:text-slate-900"
+                        className={`cursor-pointer select-none px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center whitespace-nowrap ${activeTab === "competitive" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-600 hover:text-slate-900"
                             }`}
                     >
                         <Swords className="w-4 h-4 mr-2" /> Competitive Comparison
@@ -2260,7 +2303,7 @@ export default function AspectsAnalysisDashboard({
 
                     <button
                         onClick={() => handleTabChange("friction")}
-                        className={`px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center whitespace-nowrap ${activeTab === "friction" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-600 hover:text-slate-900"
+                        className={`cursor-pointer select-none px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center whitespace-nowrap ${activeTab === "friction" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-600 hover:text-slate-900"
                             }`}
                     >
                         <Layers className="w-4 h-4 mr-2" /> Friction Journey
@@ -2268,7 +2311,7 @@ export default function AspectsAnalysisDashboard({
 
                     <button
                         onClick={() => handleTabChange("trends")}
-                        className={`px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center whitespace-nowrap ${activeTab === "trends" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-600 hover:text-slate-900"
+                        className={`cursor-pointer select-none px-4 py-2 rounded-md text-sm font-medium transition-all flex items-center whitespace-nowrap ${activeTab === "trends" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-600 hover:text-slate-900"
                             }`}
                     >
                         <Radar className="w-4 h-4 mr-2" /> Emerging Trends
@@ -2287,12 +2330,8 @@ export default function AspectsAnalysisDashboard({
                     ) : activeTab === "trends" ? (
                         <div className="flex flex-col text-xs font-medium text-slate-500 px-3">
                             <div className="flex items-center space-x-1">
-                                <Calendar className="w-3 h-3" /> <span>Now window: (configure in template)</span>
+                                <span>Emerging Trends highlights how customer perception is changing compared to the previous period — identifying emerging risks and improvement opportunities before they impact the business.</span>
                             </div>
-                            <div className="flex items-center space-x-1">
-                                <Calendar className="w-3 h-3" /> <span>Previous window: (configure in template)</span>
-                            </div>
-                            <span className="text-[10px] mt-0.5 text-slate-400 italic">Comparison based on rolling windows.</span>
                         </div>
                     ) : (
                         <DateFilter />
@@ -2427,6 +2466,21 @@ export default function AspectsAnalysisDashboard({
                                         </span>
                                     </div>
 
+                                    {/* AXIS LABELS + TOOLTIPS (HTML overlay, outside the SVG) */}
+                                    <div className="absolute inset-0 pointer-events-none">
+                                        {/* Y axis label (vertical, aligned to axis) */}
+                                        <div className="absolute left-1 top-1/2 -translate-y-1/2 -rotate-90 origin-left flex items-center gap-1 pointer-events-auto">
+                                            <span className="text-[11px] font-medium text-slate-500">Sentiment Balance</span>
+                                            <TooltipIcon text={TOOLTIP_SENTIMENT_BALANCE} />
+                                        </div>
+
+                                        {/* X axis label (bottom center) */}
+                                        <div className="absolute left-1/2 bottom-2 -translate-x-1/2 flex items-center gap-1 pointer-events-auto">
+                                            <span className="text-[11px] font-medium text-slate-500">Share of Voice (Volume)</span>
+                                            <TooltipIcon text={TOOLTIP_SHARE_OF_VOICE} />
+                                        </div>
+                                    </div>
+
                                     <ResponsiveContainer width="100%" height="100%">
                                         <ScatterChart margin={{ top: 10, right: 10, bottom: 10, left: 10 }}>
                                             <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
@@ -2437,13 +2491,6 @@ export default function AspectsAnalysisDashboard({
                                                 name="Share of Voice"
                                                 domain={[0, "dataMax + 0.02"]}
                                                 tickFormatter={(value) => `${(toNumber(value, 0) * 100).toFixed(0)}%`}
-                                                label={{
-                                                    value: "Share of Voice (Volume)",
-                                                    position: "bottom",
-                                                    offset: 0,
-                                                    fill: "#64748b",
-                                                    fontSize: 12,
-                                                }}
                                             />
 
                                             <YAxis
@@ -2452,13 +2499,6 @@ export default function AspectsAnalysisDashboard({
                                                 name="Sentiment Balance"
                                                 domain={[-1, 1]}
                                                 ticks={[-1, -0.5, 0, 0.5, 1]}
-                                                label={{
-                                                    value: "Sentiment Balance",
-                                                    angle: -90,
-                                                    position: "left",
-                                                    fill: "#64748b",
-                                                    fontSize: 12,
-                                                }}
                                             />
 
                                             <ZAxis type="number" dataKey="mentions" range={[60, 900]} name="Volume" />
@@ -2792,13 +2832,13 @@ export default function AspectsAnalysisDashboard({
                                             Share <TooltipIcon text="Percentage of reviews mentioning this aspect within the brand." />
                                         </th>
                                         <th className="px-4 py-3 text-right">
-                                            Sentiment <TooltipIcon text="Net sentiment balance: positive minus negative mentions." />
+                                            Sentiment <TooltipIcon text="Net sentiment balance: positive minus negative mentions divided by total mentions." />
                                         </th>
                                         <th className="px-4 py-3 text-right">
                                             Neg Rate <TooltipIcon text="Share of negative reviews among reviews mentioning this aspect." />
                                         </th>
                                         <th className="px-4 py-3 text-right">
-                                            Impact (v2) <TooltipIcon text="Estimated impact of this aspect on overall rating. More negative values indicate stronger rating risk." />
+                                            Impact (v2) <TooltipIcon text="Estimated impact of this aspect on overall rating. More negative values indicate stronger rating risk. (Average rating with negative values ​​minus average rating with non-negative values)." />
                                         </th>
                                         <th className="px-4 py-3 text-center">
                                             Our Action <TooltipIcon text="Internal strategy based on OWN brand performance." />
@@ -2924,6 +2964,10 @@ export default function AspectsAnalysisDashboard({
                                             ? `Top friction stage: ${topFriction.stage} (share ${safePct(topFriction.mention_share, 1)}, neg rate ${safePct(topFriction.neg_rate, 1)}, impact ${safeFixed(topFriction.impact_rating_v2, 2)}⭐).`
                                             : "No friction data available."}
                                 </p>
+                                <p className="text-sm leading-relaxed">Friction Score
+                                    Measures how much a journey stage harms the customer experience by combining how often it appears, how negative it is, and how strongly it impacts ratings.
+
+                                    A higher score means a bigger overall business risk.</p>
                             </div>
                         </div>
 
@@ -2985,7 +3029,8 @@ export default function AspectsAnalysisDashboard({
                                 <div className="grid grid-cols-2 gap-4 mb-3">
                                     <div>
                                         <p className="text-xs text-slate-500">
-                                            Score <TooltipIcon text="Opportunity Score used for prioritization (template metric)." />
+                                            Score <TooltipIcon text="Opportunity Score reflects how meaningful an improvement is, based on how much negative feedback decreased and how important this aspect is for ratings.
+                                            Higher score = bigger upside if the improvement is sustained." />
                                         </p>
                                         <p className="text-2xl font-bold text-emerald-600">{safeFixed(topEmergingOpportunity?.opportunity_score, 2)}</p>
                                     </div>
@@ -3069,10 +3114,15 @@ export default function AspectsAnalysisDashboard({
                                             Aspect <TooltipIcon text="ABSA topic (normalized product attribute)." />
                                         </th>
                                         <th className="px-4 py-3">
-                                            Severity <TooltipIcon text="Severity tag based on template rules (HIGH/MEDIUM/LOW)." />
+                                            Severity <TooltipIcon text="Severity reflects the relative importance of an improvement compared to other detected opportunities.
+                                            It is derived from the Opportunity Score ranking:
+                                            - HIGH: Top 25% of opportunities
+                                            - MEDIUM: Middle range
+                                            - LOW: Lower-impact improvements" />
                                         </th>
                                         <th className="px-4 py-3 text-right">
-                                            Score <TooltipIcon text="Template score used for prioritization (e.g., opportunity_score)." />
+                                            Score <TooltipIcon text="Opportunity Score reflects how meaningful an improvement is, based on how much negative feedback decreased and how important this aspect is for ratings.
+                                            Higher score = bigger upside if the improvement is sustained." />
                                         </th>
                                         <th className="px-4 py-3">Change Summary</th>
                                         <th className="px-4 py-3 text-right">
@@ -3185,7 +3235,6 @@ export default function AspectsAnalysisDashboard({
                                     </span>
                                 </p>
                                 <p className="text-xs text-slate-400 mt-2">
-                                    (If your CSV uses strings, this dashboard coerces them safely to numbers.)
                                 </p>
                             </div>
                         </div>

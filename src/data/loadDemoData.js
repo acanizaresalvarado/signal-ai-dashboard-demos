@@ -184,6 +184,7 @@ export async function loadDemoData(slug) {
         retailer: r.retailer,
         country: r.country,
         text: r.text,
+        aspect_label: r.aspect_label || null,
     }));
 
     return {

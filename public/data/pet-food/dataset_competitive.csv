@@ -1,5 +1,41 @@
 aspect_label,brand_group,mentions,mention_share,sentiment_balance,neg_rate,impact_rating_v2,delta_score_vs_own,rating_risk_flag,low_confidence_flag,own_action_tag,competitive_action_tag
-Absorption & Leak Protection,OWN,3308,0.2465,0.4244,0.2237,-2.76,0,true,false,FIX_INTERNAL,MONITOR
-Absorption & Leak Protection,Huggies,1969,0.3038,0.7943,0.0792,-2.81,2.58,true,false,,FIX
-Value & Price,OWN,2901,0.2161,0.6990,0.0989,-2.88,0,true,false,DEFEND,DEFEND
-Value & Price,Rascals,385,0.1035,0.8337,0.0571,-2.79,-0.60,true,false,,ATTACK
+Palatability & Taste,OWN,200,0.2,0.85,0.05,-2,0,False,False,DEFEND,MONITOR
+Digestibility & Stool,OWN,170,0.17,0.735294,0.0882353,-1.8,0,False,False,DEFEND,MONITOR
+Ingredients & Nutrition,OWN,100,0.1,0.55,0.15,-1.2,0,False,False,MONITOR,MONITOR
+Coat & Skin Health,OWN,100,0.1,0.7,0.1,-1.5,0,False,False,DEFEND,MONITOR
+Energy & Vitality,OWN,60,0.06,0.666667,0.0833333,-1,0,False,False,MONITOR,MONITOR
+Weight Management,OWN,50,0.05,0.3,0.3,-0.7,0,False,False,FIX_INTERNAL,MONITOR
+Price & Value,OWN,130,0.13,0.615385,0.153846,-0.8,0,False,False,FIX_INTERNAL,MONITOR
+Kibble & Feeding,OWN,60,0.06,0.416667,0.25,-0.5,0,False,False,FIX_INTERNAL,MONITOR
+Packaging & Delivery,OWN,50,0.05,-0.1,0.4,-0.6,0,False,False,FIX_INTERNAL,MONITOR
+Brand Trust & Loyalty,OWN,80,0.08,0.8125,0.0625,-1.5,0,False,False,DEFEND,MONITOR
+Palatability & Taste,Ultima,228,0.19,0.78,0.06,-2,-0.7,False,False,DEFEND,DEFEND
+Digestibility & Stool,Ultima,168,0.14,0.55,0.12,-1.8,-1.85,False,False,DEFEND,MONITOR
+Ingredients & Nutrition,Ultima,144,0.12,0.35,0.28,-1.2,-2,False,False,MONITOR,FIX_INTERNAL
+Coat & Skin Health,Ultima,108,0.09,0.6,0.12,-1.5,-1,False,False,DEFEND,MONITOR
+Energy & Vitality,Ultima,60,0.05,0.6,0.1,-1,-0.666667,False,False,MONITOR,MONITOR
+Weight Management,Ultima,60,0.05,0.45,0.18,-0.7,1.5,False,False,FIX_INTERNAL,MONITOR
+Price & Value,Ultima,216,0.18,0.8,0.08,-0.8,1.85,False,False,FIX_INTERNAL,DEFEND
+Kibble & Feeding,Ultima,72,0.06,0.5,0.18,-0.5,0.833333,False,False,FIX_INTERNAL,MONITOR
+Packaging & Delivery,Ultima,60,0.05,-0.05,0.35,-0.6,0.5,False,False,FIX_INTERNAL,FIX_INTERNAL
+Brand Trust & Loyalty,Ultima,84,0.07,0.55,0.1,-1.5,-2.625,False,False,DEFEND,MONITOR
+Palatability & Taste,Advance,198,0.18,0.6,0.15,-2,-2.5,False,False,DEFEND,MONITOR
+Digestibility & Stool,Advance,176,0.16,0.7,0.1,-1.8,-0.352941,False,False,DEFEND,DEFEND
+Ingredients & Nutrition,Advance,143,0.13,0.65,0.12,-1.2,1,False,False,MONITOR,MONITOR
+Coat & Skin Health,Advance,99,0.09,0.68,0.1,-1.5,-0.2,False,False,DEFEND,MONITOR
+Energy & Vitality,Advance,66,0.06,0.68,0.08,-1,0.133333,False,False,MONITOR,MONITOR
+Weight Management,Advance,77,0.07,0.1,0.4,-0.7,-2,False,False,FIX_INTERNAL,FIX_INTERNAL
+Price & Value,Advance,121,0.11,0.55,0.18,-0.8,-0.653846,False,False,FIX_INTERNAL,MONITOR
+Kibble & Feeding,Advance,77,0.07,0.45,0.22,-0.5,0.333333,False,False,FIX_INTERNAL,MONITOR
+Packaging & Delivery,Advance,55,0.05,0,0.25,-0.6,1,False,False,FIX_INTERNAL,MONITOR
+Brand Trust & Loyalty,Advance,88,0.08,0.65,0.08,-1.5,-1.625,False,False,DEFEND,MONITOR
+Palatability & Taste,Eukanuba,171,0.19,0.75,0.08,-2,-1,False,False,DEFEND,DEFEND
+Digestibility & Stool,Eukanuba,135,0.15,0.6,0.15,-1.8,-1.35294,False,False,DEFEND,MONITOR
+Ingredients & Nutrition,Eukanuba,99,0.11,0.55,0.18,-1.2,0,False,False,MONITOR,MONITOR
+Coat & Skin Health,Eukanuba,99,0.11,0.7,0.1,-1.5,0,False,False,DEFEND,MONITOR
+Energy & Vitality,Eukanuba,72,0.08,0.75,0.05,-1,0.833333,False,False,MONITOR,DEFEND
+Weight Management,Eukanuba,54,0.06,0.35,0.25,-0.7,0.5,False,False,FIX_INTERNAL,MONITOR
+Price & Value,Eukanuba,99,0.11,0.45,0.22,-0.8,-1.65385,False,False,FIX_INTERNAL,MONITOR
+Kibble & Feeding,Eukanuba,63,0.07,0.4,0.25,-0.5,-0.166667,False,False,FIX_INTERNAL,FIX_INTERNAL
+Packaging & Delivery,Eukanuba,45,0.05,0.05,0.2,-0.6,1.5,False,False,FIX_INTERNAL,MONITOR
+Brand Trust & Loyalty,Eukanuba,63,0.07,0.6,0.1,-1.5,-2.125,False,False,DEFEND,MONITOR

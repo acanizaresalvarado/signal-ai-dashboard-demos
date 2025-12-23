@@ -1,3 +1,11 @@
 aspect_id,aspect_label,mentions,reviews_with_mention,pos_mentions,neg_mentions,neu_mentions,mention_share,sentiment_balance,neg_rate,impact_rating_v2,driver_score_v2
-a1,Quality & Durability,1672,1672,951,509,212,0.1246,0.2644,0.3044,-2.61,0.086
-a2,Absorption & Leak Protection,3308,3308,2144,740,424,0.2465,0.4244,0.2237,-2.54,0.266
+a1b2c3d4,Palatability & Taste,200,200,180,10,10,0.2,0.85,0.05,-2,10
+b5c6d7e8,Digestibility & Stool,170,170,140,15,15,0.17,0.735294,0.0882353,-1.8,7
+c9d0e1f2,Ingredients & Nutrition,100,100,70,15,15,0.1,0.55,0.15,-1.2,3
+d3e4f5a6,Coat & Skin Health,100,100,80,10,10,0.1,0.7,0.1,-1.5,4
+e7f8a9b0,Energy & Vitality,60,60,45,5,10,0.06,0.666667,0.0833333,-1,2
+f1a2b3c4,Weight Management,50,50,30,15,5,0.05,0.3,0.3,-0.7,1
+g5h6i7j8,Price & Value,130,130,100,20,10,0.13,0.615385,0.153846,-0.8,5
+h9i0j1k2,Kibble & Feeding,60,60,40,15,5,0.06,0.416667,0.25,-0.5,2
+i3j4k5l6,Packaging & Delivery,50,50,15,20,15,0.05,-0.1,0.4,-0.6,1
+j7k8l9m0,Brand Trust & Loyalty,80,80,70,5,5,0.08,0.8125,0.0625,-1.5,4

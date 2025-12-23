@@ -4,15 +4,15 @@ const DEMOS = [
     { slug: "pet-food", label: "Pet Food" },
     { slug: "baby-gear", label: "Baby Gear" },
     { slug: "electronics", label: "Electronics" },
-    { slug: "drylock", label: "Drylock" },
+    { slug: "diaper", label: "Diaper" },
 ];
 
 export default function Home() {
     return (
         <div className="min-h-screen bg-slate-50 p-8">
-            <h1 className="text-3xl font-bold text-slate-900">Dashboard Demos</h1>
+            <h1 className="text-3xl font-bold text-slate-900">360 Signal AI • Demos</h1>
             <p className="text-slate-600 mt-2">
-                Selecciona una demo. Cada ruta carga CSV distintos, usando la misma plantilla.
+                Choose a demo. Each one load a different dataset.
             </p>
 
             <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -24,7 +24,7 @@ export default function Home() {
                     >
                         <div className="text-sm text-slate-400 uppercase font-bold">/{d.slug}</div>
                         <div className="text-lg font-bold text-slate-800 mt-1">{d.label}</div>
-                        <div className="text-sm text-slate-500 mt-1">Carga CSV desde public/data/{d.slug}</div>
+                        <div className="text-sm text-slate-500 mt-1">Upload data for /{d.slug}</div>
                     </Link>
                 ))}
             </div>

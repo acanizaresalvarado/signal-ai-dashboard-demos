@@ -58,7 +58,7 @@ function frictionToRows(friction) {
     }));
 }
 
-const slug = "drylock";
+const slug = "diaper";
 const outDir = path.resolve("public", "data", slug);
 ensureDir(outDir);
 
