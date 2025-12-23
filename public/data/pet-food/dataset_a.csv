@@ -1,0 +1,6 @@
+metric,now,prev,delta,delta_pct
+reviews,7228,10533,,-0.314
+rating,4.13,4.18,-0.06,
+net_sentiment_reviews,0.50,0.51,-0.016,
+mentions,13419,17994,,-0.254
+net_sentiment_mentions,0.50,0.52,-0.019,

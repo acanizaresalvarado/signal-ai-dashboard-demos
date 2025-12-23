@@ -1,0 +1,9 @@
+stage,mentions,mention_share,sentiment_balance,neg_rate,impact_rating_v2,friction_score,action_status,icon_key,sub_label,is_critical
+In-Use Performance,4820,0.3713,0.3699,0.2512,-2.84,0.2646,Priority Improve,Zap,"Includes: Absorption, Leakage",FALSE
+Fit & First Use,2124,0.1636,0.5184,0.1728,-2.48,0.0701,Priority Improve,Smile,"Includes: Fit, Sizing",FALSE
+Purchase & Value,2805,0.2161,0.7005,0.0988,-2.88,0.0615,Monitor,ShoppingBag,"Includes: Value, Price",FALSE
+Delivery & Packaging,372,0.0287,-0.328,0.6263,-3.3,0.0592,Fix Now,Truck,"Includes: Packaging, Delivery",TRUE
+Comfort & Skin,1691,0.1303,0.6623,0.1124,-2.74,0.0401,Monitor,Shield,"Includes: Softness, Rash",FALSE
+Usability / Change,493,0.038,0.359,0.2292,-2.69,0.0234,Monitor,Wrench,"Includes: Tabs, Indicator",FALSE
+Brand & Aesthetics,660,0.0508,0.7227,0.0742,-2.68,0.0101,Monitor,Heart,"Includes: Design, Prints",FALSE
+Sustainability,16,0.0012,0.75,0.0625,-2.73,0.0002,Low Sample,Leaf,Includes: Eco-friendly,FALSE

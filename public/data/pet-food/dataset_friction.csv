@@ -1,0 +1,4 @@
+stage,mentions,mention_share,sentiment_balance,neg_rate,impact_rating_v2,friction_score,action_status,icon_key,sub_label,is_critical
+In-Use Performance,4820,0.3713,0.3699,0.2512,-2.84,0.2646,Priority Improve,Zap,"Includes: Absorption, Leakage",false
+Fit & First Use,2124,0.1636,0.5184,0.1728,-2.48,0.0701,Monitor,Smile,"Includes: Fit, Sizing",false
+Delivery & Packaging,372,0.0287,-0.3280,0.6263,-3.30,0.0592,Fix Now,Truck,"Includes: Packaging, Delivery",true

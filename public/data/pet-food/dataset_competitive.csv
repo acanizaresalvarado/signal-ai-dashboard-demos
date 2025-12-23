@@ -1,0 +1,5 @@
+aspect_label,brand_group,mentions,mention_share,sentiment_balance,neg_rate,impact_rating_v2,delta_score_vs_own,rating_risk_flag,low_confidence_flag,own_action_tag,competitive_action_tag
+Absorption & Leak Protection,OWN,3308,0.2465,0.4244,0.2237,-2.76,0,true,false,FIX_INTERNAL,MONITOR
+Absorption & Leak Protection,Huggies,1969,0.3038,0.7943,0.0792,-2.81,2.58,true,false,,FIX
+Value & Price,OWN,2901,0.2161,0.6990,0.0989,-2.88,0,true,false,DEFEND,DEFEND
+Value & Price,Rascals,385,0.1035,0.8337,0.0571,-2.79,-0.60,true,false,,ATTACK
